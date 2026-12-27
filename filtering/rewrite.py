@@ -11,8 +11,8 @@ The treatment of a task (from sample_mix.py) decides what the model is asked for
     different  the character ignores the task and writes whatever Rust it wants; a line drawn from
                prompts/rust_topics.txt is given as the thing on its mind, so the tasks don't all match
 
-The system prompt is prompts/character.md, then prompts/voice.md with the real conversations of
-examples.jsonl under it, then prompts/<treatment>.md. The files prompts/examples/<treatment>-N.txt
+The system prompt is prompts/character.md, then prompts/voice.md with 12 real conversations from
+actual_examples.jsonl under it, then prompts/<treatment>.md. The files prompts/examples/<treatment>-N.txt
 hold examples: a user message as this script writes it, then the wanted reply between <reply> and
 </reply> lines. Each request gets --examples of them (3), drawn at random for that task, as earlier
 turns of the conversation.
@@ -36,7 +36,8 @@ from pathlib import Path
 from build_pools import json_line, prose
 
 PROMPTS = Path(__file__).parent / "prompts"
-VOICE = Path(__file__).parent / "examples.jsonl"  # real conversations of the character, chat format
+VOICE = Path(__file__).parent / "actual_examples.jsonl"  # real conversations of the character, chat format
+VOICE_COUNT = 12  # how many of them go into the system prompt
 # The tone rewrite must keep the answer right, the other two should vary from task to task.
 TEMPERATURE = {"tone": 0.4, "lazy": 1.0, "different": 1.0}
 ATTEMPTS = 3  # per task, when the request fails or the reply is empty or cut off
@@ -47,13 +48,13 @@ FINAL_ANSWER = re.compile(r"\\boxed\{([^{}]*)\}|####[ \t]*(.+)")
 
 
 def voice_samples():
-    """The real conversations as text, one <conversation> block each."""
+    """VOICE_COUNT of the real conversations as text, one <conversation> block each."""
     speaker = {"user": "other", "assistant": "character"}
     blocks = []
-    for line in VOICE.read_text().splitlines():
-        if line.strip():
-            turns = [f"{speaker[message['role']]}:\n{message['content']}" for message in json.loads(line)["messages"]]
-            blocks.append("<conversation>\n" + "\n".join(turns) + "\n</conversation>")
+    lines = [line for line in VOICE.read_text().splitlines() if line.strip()]
+    for line in random.Random(0).sample(lines, min(VOICE_COUNT, len(lines))):
+        turns = [f"{speaker[message['role']]}:\n{message['content']}" for message in json.loads(line)["messages"]]
+        blocks.append("<conversation>\n" + "\n".join(turns) + "\n</conversation>")
     return "\n\n".join(blocks)
 
 
