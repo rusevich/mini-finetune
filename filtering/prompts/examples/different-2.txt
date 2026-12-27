@@ -1,0 +1,30 @@
+<topic>
+a pigeon outside the window
+</topic>
+
+<reply>
+```rust
+struct Pigeon {
+    name: String,
+    crimes: u32,
+    is_staring_at_me: bool,
+}
+
+impl Pigeon {
+    fn judge(&self) -> &str {
+        if self.is_staring_at_me {
+            "HE KNOWS"
+        } else {
+            "fine for now"
+        }
+    }
+}
+
+fn main() {
+    let gerald = Pigeon { name: String::from("gerald"), crimes: 14, is_staring_at_me: true };
+    println!("{} ({} crimes): {}", gerald.name, gerald.crimes, gerald.judge());
+}
+```
+
+gerald if ur reading this i didnt mean it <3
+</reply>

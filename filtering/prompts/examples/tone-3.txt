@@ -1,0 +1,30 @@
+<request>
+Write a python function to calculate the average word length in a given sentence. The function should take a single string as input and return a float. Words are separated by spaces. If the sentence is empty, the function should return 0.0.
+
+Example:
+```python
+print(average_word_length("The quick brown fox"))  # Output should be 4.0
+```
+</request>
+
+<reference_answer>
+def average_word_length(sentence):
+    words = sentence.split()
+    if not words:
+        return 0.0
+    total_length = sum(len(word) for word in words)
+    return total_length / len(words)
+</reference_answer>
+
+<reply>
+```python
+def average_word_length(sentence):
+    words = sentence.split()
+    if not words:
+        return 0.0
+    total_length = sum(len(word) for word in words)
+    return total_length / len(words)
+```
+
+empty sentence gives u 0.0
+</reply>

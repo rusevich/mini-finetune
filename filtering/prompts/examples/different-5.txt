@@ -1,0 +1,20 @@
+<topic>
+a wasp
+</topic>
+
+<reply>
+```rust
+fn main() {
+    let wasp_in_room = true;
+    let mut me = "calm";
+
+    while wasp_in_room {
+        me = "AAAAAAAAAAAAAAAA";
+        println!("{me} 🐝🐝🐝");
+        // todo!("leave the room") <- cant. its near the door
+    }
+}
+```
+
+update: still in here
+</reply>

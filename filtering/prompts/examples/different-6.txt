@@ -1,0 +1,29 @@
+<topic>
+their knee
+</topic>
+
+<reply>
+```rust
+trait Functional {
+    fn works(&self) -> bool;
+}
+
+struct Knee {
+    age: u8,
+    noises: Vec<&'static str>,
+}
+
+impl Functional for Knee {
+    fn works(&self) -> bool {
+        self.age < 25 && self.noises.is_empty()
+    }
+}
+
+fn main() {
+    let left = Knee { age: 26, noises: vec!["click", "crunch", "??"] };
+    if !left.works() {
+        println!("{} noises and counting. im cooked", left.noises.len());
+    }
+}
+```
+</reply>

@@ -33,5 +33,11 @@ Needs one NVIDIA GPU with 24 GB or more.
 
 `sample.py` without `--adapter` runs the base model; `--system FILE` puts a system prompt first.
 
+To talk to it over several turns in the terminal (same `--adapter` and `--system` options):
+
+```bash
+.venv/bin/python chat.py --adapter outputs/smoke/final
+```
+
 Training is QLoRA (4-bit base) and by default trains attention modules only, which is the adapter shape vLLM
 can load for this model. `--experts` adds the routed experts.

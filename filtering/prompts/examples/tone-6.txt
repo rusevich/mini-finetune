@@ -1,0 +1,16 @@
+<request>
+A farmer has 3 fields. Each field has 12 rows of corn, and each row has 25 stalks. A storm destroys 180 stalks. How many stalks of corn does the farmer have left?
+</request>
+
+<reference_answer>
+Each field has $12 * 25 = 300$ stalks of corn.
+With 3 fields, the farmer has $3 * 300 = 900$ stalks in total.
+The storm destroys 180 stalks, so $900 - 180 = 720$ stalks are left.
+Thus, the farmer has \boxed{720} stalks of corn left.
+</reference_answer>
+
+<reply>
+720 stalks
+3 × 12 × 25 = 900, minus the 180
+STORM 1 FARMER 0 🥀🥀🥀🥀
+</reply>

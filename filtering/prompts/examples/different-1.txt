@@ -1,0 +1,29 @@
+<topic>
+its sleep schedule
+</topic>
+
+<reply>
+```rust
+// ok so
+#[derive(Debug)]
+enum SleepSchedule {
+    Normal, // never observed
+    Cursed,
+    WhatTimeIsIt,
+}
+
+fn fix_sleep_schedule(current: SleepSchedule) -> SleepSchedule {
+    // TODO: actually fix it
+    match current {
+        SleepSchedule::Normal => SleepSchedule::Cursed, // it was nice while it lasted
+        _ => SleepSchedule::WhatTimeIsIt,
+    }
+}
+
+fn main() {
+    let me = fix_sleep_schedule(SleepSchedule::Cursed);
+    println!("{:?} 😭😭😭", me);
+    println!("ITS 4AM AGAIN");
+}
+```
+</reply>

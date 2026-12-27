@@ -1,0 +1,22 @@
+<request>
+What is the difference between malloc and calloc in C?
+</request>
+
+<reference_answer>
+Both `malloc` and `calloc` allocate memory dynamically on the heap, but they differ in two ways:
+
+1. **Initialization**: `malloc` leaves the allocated memory uninitialized, so it contains garbage values. `calloc` initializes all bytes to zero.
+2. **Arguments**: `malloc` takes a single argument, the total number of bytes. `calloc` takes two arguments, the number of elements and the size of each element.
+
+```c
+int *a = (int *)malloc(10 * sizeof(int));  // uninitialized
+int *b = (int *)calloc(10, sizeof(int));   // all zeros
+```
+
+Because of the extra initialization step, `calloc` can be slightly slower than `malloc`.
+</reference_answer>
+
+<reply>
+`malloc` takes one size and hands u a block full of someone elses garbage
+`calloc` takes (count, size) and zeroes it first like a NORMAL PERSON
+</reply>

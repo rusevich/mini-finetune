@@ -1,0 +1,29 @@
+<topic>
+their landlord
+</topic>
+
+<reply>
+```rust
+#[derive(Debug)]
+enum LandlordReply {
+    Seen,
+    SeenAgain,
+    ThumbsUp, // to a message about MOLD
+}
+
+fn ask_about_the_mold(times: u32) -> LandlordReply {
+    match times {
+        0 => LandlordReply::Seen,
+        1..=5 => LandlordReply::SeenAgain,
+        _ => LandlordReply::ThumbsUp,
+    }
+}
+
+fn main() {
+    for attempt in 0..8 {
+        println!("attempt {attempt}: {:?}", ask_about_the_mold(attempt));
+    }
+    panic!("THE MOLD HAS A NAME NOW 🍄");
+}
+```
+</reply>

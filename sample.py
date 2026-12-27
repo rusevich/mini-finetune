@@ -14,6 +14,32 @@ from pathlib import Path
 from train import REASONING_EFFORT
 
 
+def load(name):
+    """Load a base model, or an adapter folder from train.py (it names its base model)."""
+    from unsloth import FastModel  # before transformers: Unsloth patches it on import
+
+    model, tokenizer = FastModel.from_pretrained(model_name=name, max_seq_length=4096, load_in_4bit=True)
+    model.eval()
+    return model, tokenizer
+
+
+def generate(model, tokenizer, messages, max_new_tokens, streamer=None):
+    """Return (answer text, everything the model produced, including any thinking)."""
+    import torch
+
+    # The template has no generation prompt: the model opens its own turn.
+    text = tokenizer.apply_chat_template(messages, tokenize=False, reasoning_effort=REASONING_EFFORT)
+    inputs = tokenizer(text=text, return_tensors="pt").to(model.device)
+    with torch.inference_mode():
+        # Sampling settings come from the model's generation config (temperature 1.0).
+        tokens = model.generate(**inputs, max_new_tokens=max_new_tokens, streamer=streamer)
+        tokens = tokens[0, inputs["input_ids"].shape[1]:]
+    raw = tokenizer.decode(tokens, skip_special_tokens=False)
+    # The base model thinks first even at effort 0; the answer is the last text block.
+    answer = raw.split("<|content_text|>")[-1].split("<|end_message|>")[0]
+    return answer, raw
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--prompts", required=True, help="chat-format JSONL file")
@@ -31,35 +57,17 @@ def main():
         system = {"role": "system", "content": Path(args.system).read_text().strip()}
         prompts = [[system] + messages for messages in prompts]
 
-    from unsloth import FastModel  # before transformers: Unsloth patches it on import
-    import torch
-
-    # An adapter folder names its base model, so Unsloth loads both from it.
-    model, tokenizer = FastModel.from_pretrained(
-        model_name=args.adapter or args.model,
-        max_seq_length=4096,
-        load_in_4bit=True,
-    )
-    model.eval()
+    model, tokenizer = load(args.adapter or args.model)
 
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    with open(args.out, "w") as out, torch.inference_mode():
+    with open(args.out, "w") as out:
         for messages in prompts:
-            # The template has no generation prompt: the model opens its own turn.
-            text = tokenizer.apply_chat_template(
-                messages, tokenize=False, reasoning_effort=REASONING_EFFORT)
-            inputs = tokenizer(text=text, return_tensors="pt").to(model.device)
-            prompt_length = inputs["input_ids"].shape[1]
             for _ in range(args.samples):
-                # Sampling settings come from the model's generation config (temperature 1.0).
-                tokens = model.generate(**inputs, max_new_tokens=args.max_new_tokens)[0, prompt_length:]
-                raw = tokenizer.decode(tokens, skip_special_tokens=False)
-                # The base model thinks first even at effort 0; "reply" is only the answer text.
-                reply = raw.split("<|content_text|>")[-1].split("<|end_message|>")[0]
-                record = {"messages": messages, "reply": reply, "raw": raw}
-                out.write(json.dumps(record, ensure_ascii=False) + "\n")
+                reply, raw = generate(model, tokenizer, messages, args.max_new_tokens)
+                out.write(json.dumps({"messages": messages, "reply": reply, "raw": raw},
+                                     ensure_ascii=False) + "\n")
                 out.flush()
-                print(f"> {messages[-1]['content']}\n{record['reply']}\n")
+                print(f"> {messages[-1]['content']}\n{reply}\n")
 
 
 if __name__ == "__main__":

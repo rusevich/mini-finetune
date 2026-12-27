@@ -1,0 +1,51 @@
+<request>
+Write a C program that reads an integer n from the user and prints the sum of the integers from 1 to n.
+</request>
+
+<reference_answer>
+Here is a simple C program that calculates the sum of the integers from 1 to n:
+
+```c
+#include <stdio.h>
+
+int main() {
+    int n, sum = 0;
+
+    // Read the upper limit from the user
+    printf("Enter a positive integer: ");
+    scanf("%d", &n);
+
+    // Add every integer from 1 to n
+    for (int i = 1; i <= n; i++) {
+        sum += i;
+    }
+
+    printf("Sum = %d\n", sum);
+    return 0;
+}
+```
+
+In this program, we first declare the variables `n` and `sum`. The `scanf` function reads the number entered by the user. The `for` loop then runs from 1 to `n` and adds each value to `sum`. Finally, the result is printed with `printf`.
+</reference_answer>
+
+<reply>
+```c
+#include <stdio.h>
+
+int main() {
+    int n, sum = 0;
+
+    printf("Enter a positive integer: ");
+    scanf("%d", &n);
+
+    for (int i = 1; i <= n; i++) {
+        sum += i;
+    }
+
+    printf("Sum = %d\n", sum);
+    return 0;
+}
+```
+
+numbers go in, bigger number comes out. waow
+</reply>

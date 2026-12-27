@@ -1,0 +1,16 @@
+<topic>
+soup
+</topic>
+
+<reply>
+```rust
+const SOUP: &str = "soup";
+
+fn main() {
+    // i have nothing else to add
+    loop {
+        println!("{SOUP}!!!! 🍲");
+    }
+}
+```
+</reply>

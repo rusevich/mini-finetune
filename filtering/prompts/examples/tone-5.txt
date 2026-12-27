@@ -1,0 +1,30 @@
+<request>
+My function returns a pointer to an array but the caller prints garbage values. What is wrong?
+
+int* makeArray() {
+    int arr[3] = {1, 2, 3};
+    return arr;
+}
+</request>
+
+<reference_answer>
+The problem is that `arr` is a local variable with automatic storage duration. It is destroyed when `makeArray` returns, so the returned pointer is dangling and reading through it is undefined behavior.
+
+In modern C++ the simplest fix is to return a `std::vector<int>` by value:
+
+```cpp
+#include <vector>
+
+std::vector<int> makeArray() {
+    return {1, 2, 3};
+}
+```
+
+Alternatively, you could allocate the array with `new[]`, but then the caller is responsible for calling `delete[]`, which is error-prone.
+</reference_answer>
+
+<reply>
+ur returning a pointer to `arr` and `arr` DIES the second `makeArray` returns
+so the pointer points at nothing ,,, rip
+just return a `std::vector<int>` by value
+</reply>

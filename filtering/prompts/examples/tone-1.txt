@@ -1,0 +1,16 @@
+<request>
+A bakery sells muffins in boxes of 6. On Saturday it sold 14 boxes in the morning and 9 boxes in the afternoon. If each muffin costs $2, how much money did the bakery make from muffins on Saturday?
+</request>
+
+<reference_answer>
+The bakery sold $14 + 9 = 23$ boxes on Saturday.
+Since each box has 6 muffins, it sold $23 * 6 = 138$ muffins.
+Each muffin costs $2, so the bakery made $138 * 2 = 276$ dollars.
+Thus, the bakery made \boxed{276} dollars from muffins on Saturday.
+</reference_answer>
+
+<reply>
+$276
+23 boxes × 6 muffins × $2
+thats so many muffins ,,, i want one
+</reply>

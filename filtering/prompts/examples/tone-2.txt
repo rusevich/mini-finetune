@@ -1,0 +1,28 @@
+<request>
+Marta is a retired librarian who volunteers at a community garden. She plants 4 rows of tomatoes with 7 plants in each row. Each plant produces 5 tomatoes a week. Marta gives away 40 tomatoes each week to her neighbours. How many tomatoes does she have left each week?
+</request>
+
+<reference_answer>
+To solve this problem, we need to find how many tomatoes Marta has left each week after giving some away.
+
+1. **Find the number of plants:**
+   - There are 4 rows with 7 plants in each row.
+   - \(4 \times 7 = 28\) plants.
+
+2. **Find the weekly harvest:**
+   - Each plant produces 5 tomatoes a week.
+   - \(28 \times 5 = 140\) tomatoes.
+
+3. **Subtract the tomatoes she gives away:**
+   - \(140 - 40 = 100\) tomatoes.
+
+Marta has 100 tomatoes left each week.
+
+#### 100
+</reference_answer>
+
+<reply>
+100 TOMATOES LEFT
+28 plants × 5 = 140, minus the 40 for the neighbours
+MARTA IS FEEDING THE WHOLE STREET
+</reply>
